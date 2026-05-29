@@ -1,0 +1,170 @@
+```html id="f7m2q8"
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Royal Earn</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+padding:20px;
+text-align:center;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+
+button{
+background:#2563eb;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+font-size:18px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>ROYAL EARN</h1>
+
+<div class="card">
+
+<h2 id="name"></h2>
+
+<p>ID: <span id="uid"></span></p>
+
+<p>Balance: ৳<span id="balance">0</span></p>
+
+<button onclick="watchAd()">
+
+Watch Ad
+
+</button>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+"https://rykrhqqfuwypurlmzudu.supabase.co/rest/v1/";
+
+const SUPABASE_KEY =
+"sb_publishable_9NT3DoWJISjG4fxTYwK2iw_IFPRb-nZ";
+
+const supabase =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let tg =
+window.Telegram.WebApp;
+
+tg.expand();
+
+let user =
+tg.initDataUnsafe.user;
+
+document.getElementById("name")
+.innerHTML =
+user.first_name;
+
+document.getElementById("uid")
+.innerHTML =
+user.id;
+
+let balance = 0;
+
+async function loadUser(){
+
+let { data } =
+await supabase
+
+.from("users")
+
+.select("*")
+
+.eq("user_id",
+String(user.id))
+
+.single();
+
+if(data){
+
+balance = data.balance;
+
+document.getElementById(
+"balance"
+).innerHTML = balance;
+
+}else{
+
+await supabase
+
+.from("users")
+
+.insert([{
+
+user_id:String(user.id),
+
+name:user.first_name,
+
+balance:0
+
+}]);
+
+}
+
+}
+
+loadUser();
+
+async function watchAd(){
+
+alert("Ad Watched");
+
+balance += 5;
+
+document.getElementById(
+"balance"
+).innerHTML = balance;
+
+await supabase
+
+.from("users")
+
+.update({
+
+balance:balance
+
+})
+
+.eq("user_id",
+String(user.id));
+
+}
+
+</script>
+
+</body>
+
+</html>
+```
